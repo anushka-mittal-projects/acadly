@@ -1,0 +1,24 @@
+{
+  // Local development bindings for ACADLY (D1 database + R2 file storage).
+  // Deployed environments get their own isolated DB/FILES bindings attached
+  // by the hosting platform; never put credentials in this file.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "acadly",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acadly-db",
+      "database_id": "local-acadly-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "acadly-files"
+    }
+  ]
+}
